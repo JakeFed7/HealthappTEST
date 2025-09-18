@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Health Dashboard</title>
     <!-- Tailwind CSS for styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com" integrity="sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb" crossorigin="anonymous"></script>
     <!-- Chart.js for beautiful graphs -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" integrity="sha384-XcdcwHqIPULERb2yDEM4R0XaQKU3YnDsrTmjACBZyfdVVqjh6xQ4/DCMd7XLcA6Y" crossorigin="anonymous"></script>
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -377,10 +377,15 @@
                     const li = document.createElement('li');
                     li.className = 'p-3 bg-gray-700 rounded-lg flex justify-between items-center';
                     const date = new Date(entry.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric'});
-                    li.innerHTML = `
-                        <span>${entry.workout}</span>
-                        <span class="text-sm text-gray-400">${date}</span>
-                    `;
+                    const workoutSpan = document.createElement('span');
+                    workoutSpan.textContent = entry.workout;
+
+                    const dateSpan = document.createElement('span');
+                    dateSpan.className = 'text-sm text-gray-400';
+                    dateSpan.textContent = date;
+
+                    li.appendChild(workoutSpan);
+                    li.appendChild(dateSpan);
                     workoutList.appendChild(li);
                 });
             };
